@@ -1,30 +1,16 @@
 # Phase 5 — Hypothesis Reasoning & Cognitive De-biasing (hypcog)
 
-The following files were used as context for generating this wiki page:
-
-- [skills/claude-sleuth/references/hypcog/reason-debias.md](skills/claude-sleuth/references/hypcog/reason-debias.md)
-- [skills/claude-sleuth/references/hypcog/t12.1.md](skills/claude-sleuth/references/hypcog/t12.1.md)
-- [skills/claude-sleuth/references/hypcog/t12.2.md](skills/claude-sleuth/references/hypcog/t12.2.md)
-- [skills/claude-sleuth/references/hypcog/t12.3.md](skills/claude-sleuth/references/hypcog/t12.3.md)
-- [skills/claude-sleuth/references/hypcog/t12.4.md](skills/claude-sleuth/references/hypcog/t12.4.md)
-
-
-
-
-
 Phase 5 represents the transition from data collation to rigorous analytical testing. It is governed by the **Inconsistency Principle**, which shifts the investigative focus from seeking confirmation to actively attempting refutation. The core objective is to identify the most likely explanation by determining which hypothesis is least contradicted by the available evidence.
 
 ## Overview and the Inconsistency Principle
 
-The methodology is based on the Analysis of Competing Hypotheses (ACH) framework. Unlike standard investigative approaches that may fall victim to confirmation bias, Phase 5 requires the analyst to calculate which hypothesis accumulates the fewest inconsistencies against the evidence base [skills/claude-sleuth/references/hypcog/reason-debias.md:5-7]().
+The methodology is based on the Analysis of Competing Hypotheses (ACH) framework. Unlike standard investigative approaches that may fall victim to confirmation bias, Phase 5 requires the analyst to calculate which hypothesis accumulates the fewest inconsistencies against the evidence base.
 
 ### Core Constraints
-*   **Refutation over Confirmation:** The most likely explanation is the one the evidence has the hardest time disproving [skills/claude-sleuth/references/hypcog/reason-debias.md:3-3]().
-*   **Mutual Exclusivity:** Hypotheses must be distinct; if one is true, the others must be false [skills/claude-sleuth/references/hypcog/t12.1.md:8-8]().
-*   **Minimum Threshold:** A minimum of three hypotheses is required to avoid "satisficing" (settling for the first "good enough" answer) [skills/claude-sleuth/references/hypcog/t12.1.md:9-9]().
-*   **Devil's Advocate:** At least one hypothesis must directly contradict the analyst's initial instinct [skills/claude-sleuth/references/hypcog/t12.1.md:11-11]().
-
-**Sources:** [skills/claude-sleuth/references/hypcog/reason-debias.md:1-22](), [skills/claude-sleuth/references/hypcog/t12.1.md:1-12]()
+*   **Refutation over Confirmation:** The most likely explanation is the one the evidence has the hardest time disproving.
+*   **Mutual Exclusivity:** Hypotheses must be distinct; if one is true, the others must be false.
+*   **Minimum Threshold:** A minimum of three hypotheses is required to avoid "satisficing" (settling for the first "good enough" answer).
+*   **Devil's Advocate:** At least one hypothesis must directly contradict the analyst's initial instinct.
 
 ---
 
@@ -33,7 +19,7 @@ The methodology is based on the Analysis of Competing Hypotheses (ACH) framework
 The primary analytical engine for this phase is the ACH Matrix, implemented via the `analysis/ach.md` template. This process bridges the "Natural Language Space" of investigative theories with a structured "Code Entity Space" of evidence metadata.
 
 ### Data Flow: From Evidence to Matrix
-The Y-axis of the matrix is populated by discrete facts derived from previous phases, including POLE entities (Phase 3), Chronological Matrix sequences (Phase 4), and Network Architecture scores (Phase 4) [skills/claude-sleuth/references/hypcog/t12.1.md:13-18]().
+The Y-axis of the matrix is populated by discrete facts derived from previous phases, including POLE entities (Phase 3), Chronological Matrix sequences (Phase 4), and Network Architecture scores (Phase 4).
 
 ### ACH Matrix Logic Flow
 The following diagram illustrates the transformation of raw evidence into a scored analytical matrix.
@@ -79,13 +65,12 @@ graph TD
     
     CALC --> RESULT["Most Likely Explanation (Lowest Score)"]
 ```
-**Sources:** [skills/claude-sleuth/references/hypcog/t12.1.md:13-28](), [skills/claude-sleuth/references/hypcog/t12.2.md:1-28](), [skills/claude-sleuth/references/hypcog/t12.3.md:1-12]()
 
 ---
 
 ## Matrix Scoring Convention
 
-Analysts must score each cell by asking: *"Given that Hypothesis X is true, how likely is it that I would observe this evidence?"* [skills/claude-sleuth/references/hypcog/t12.2.md:7-7]().
+Analysts must score each cell by asking: *"Given that Hypothesis X is true, how likely is it that I would observe this evidence?"*.
 
 | Code | Definition | Analytical Impact |
 | :--- | :--- | :--- |
@@ -96,36 +81,32 @@ Analysts must score each cell by asking: *"Given that Hypothesis X is true, how 
 | **II** | Very Inconsistent | Strongly contradictory; high weight |
 
 **Rules for Scoring:**
-1.  **Independent Scoring:** Rows must not be scored simultaneously to avoid the anchoring effect [skills/claude-sleuth/references/hypcog/t12.2.md:17-17]().
-2.  **Order:** Analysts must start with the hypothesis considered *least* likely [skills/claude-sleuth/references/hypcog/t12.2.md:19-19]().
-3.  **Pruning:** Evidence that is consistent (C/CC) across all hypotheses must be flagged and moved to an appendix, as it lacks discriminatory power [skills/claude-sleuth/references/hypcog/t12.2.md:22-24]().
-
-**Sources:** [skills/claude-sleuth/references/hypcog/t12.2.md:9-24]()
+1.  **Independent Scoring:** Rows must not be scored simultaneously to avoid the anchoring effect.
+2.  **Order:** Analysts must start with the hypothesis considered *least* likely.
+3.  **Pruning:** Evidence that is consistent (C/CC) across all hypotheses must be flagged and moved to an appendix, as it lacks discriminatory power.
 
 ---
 
 ## Quantitative Analysis and Sensitivity Testing
 
-The final determination is based on the **Inconsistency Score**, calculated as a weighted count where `II` (Very Inconsistent) ratings carry double weight and are further adjusted by the source's Admiralty reliability grade [skills/claude-sleuth/references/hypcog/t12.3.md:7-10]().
+The final determination is based on the **Inconsistency Score**, calculated as a weighted count where `II` (Very Inconsistent) ratings carry double weight and are further adjusted by the source's Admiralty reliability grade.
 
 ### Sensitivity Analysis Procedure
-1.  **Critical Dependencies:** Identify which evidence items, if removed, would change the winning hypothesis [skills/claude-sleuth/references/hypcog/t12.3.md:21-21]().
-2.  **Reliability Stress Test:** Remove all evidence graded F or 5/6 on the Admiralty scale. If the ranking changes, the conclusion is "fragile" [skills/claude-sleuth/references/hypcog/t12.3.md:22-22]().
-3.  **Assumption Audit:** Identify which unverified assumptions are most critical to the outcome [skills/claude-sleuth/references/hypcog/t12.3.md:23-23]().
+1.  **Critical Dependencies:** Identify which evidence items, if removed, would change the winning hypothesis.
+2.  **Reliability Stress Test:** Remove all evidence graded F or 5/6 on the Admiralty scale. If the ranking changes, the conclusion is "fragile".
+3.  **Assumption Audit:** Identify which unverified assumptions are most critical to the outcome.
 
 ### ICD 203 Standards
-Conclusions must be expressed using Intelligence Community Directive (ICD) 203 standards. It is forbidden to combine confidence and probability in the same sentence [skills/claude-sleuth/references/hypcog/t12.3.md:26-29]().
+Conclusions must be expressed using Intelligence Community Directive (ICD) 203 standards. It is forbidden to combine confidence and probability in the same sentence.
 
 *   **Confidence Levels:** High, Moderate, Low.
 *   **Probability Expressions:** Almost certainly (95–99%), Very likely (80–95%), Likely (55–80%), Roughly even chance (45–55%), Unlikely (20–45%), Very unlikely (5–20%), Remote (1–5%).
-
-**Sources:** [skills/claude-sleuth/references/hypcog/t12.3.md:1-35]()
 
 ---
 
 ## Deception Analysis and Gap Re-Evaluation
 
-A "too perfect" evidence base (overwhelming support for one hypothesis with zero inconsistencies) is treated as a red flag for potential fabrication [skills/claude-sleuth/references/hypcog/t12.4.md:9-9]().
+A "too perfect" evidence base (overwhelming support for one hypothesis with zero inconsistencies) is treated as a red flag for potential fabrication.
 
 ### Deception Detection Workflow
 The system uses the `Source Register` (t5.3) and `Content Verification Reports` (t3.3b) to audit the leading hypothesis for deception.
@@ -158,11 +139,9 @@ graph LR
 
 ### Required Deliverables (Task 12.4)
 The analyst must produce a formal annex containing:
-1.  **Deception Probability Assessment:** Using ICD 203 language [skills/claude-sleuth/references/hypcog/t12.4.md:31-31]().
-2.  **Vulnerable Evidence Register:** Items identified as potentially compromised [skills/claude-sleuth/references/hypcog/t12.4.md:32-32]().
-3.  **Gap Impact Register:** Unfilled gaps with the potential to alter the conclusion [skills/claude-sleuth/references/hypcog/t12.4.md:33-33]().
-4.  **Integrity Statement:** Final confirmation of risk assessment [skills/claude-sleuth/references/hypcog/t12.4.md:34-34]().
-
-**Sources:** [skills/claude-sleuth/references/hypcog/t12.4.md:1-35]()
+1.  **Deception Probability Assessment:** Using ICD 203 language.
+2.  **Vulnerable Evidence Register:** Items identified as potentially compromised.
+3.  **Gap Impact Register:** Unfilled gaps with the potential to alter the conclusion.
+4.  **Integrity Statement:** Final confirmation of risk assessment.
 
 ---

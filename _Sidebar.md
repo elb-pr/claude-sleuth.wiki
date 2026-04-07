@@ -1,6 +1,6 @@
 ### Overview
 - [[Home]]
-- [[Overview|Overview-DI-Claudian-Claude-Sleuth]]
+- [[Overview]]
 - [[Installation|Getting-Started-Installation-Environment-Setup]]
 - [[Architecture|Architecture-Overview-The-6-Phase-Intelligence-Cycle]]
 

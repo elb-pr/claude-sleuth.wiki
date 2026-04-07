@@ -1,19 +1,10 @@
 # setup.py: Dependency Module Installer
 
-The following files were used as context for generating this wiki page:
-
-- [pyproject.toml](pyproject.toml)
-- [skills/claude-sleuth/scripts/setup.py](skills/claude-sleuth/scripts/setup.py)
-
-
-
-
-
-The `setup.py` script serves as the modular dependency management engine for the Claude Sleuth toolkit. It allows for granular installation of Python libraries based on the specific requirements of an investigation phase, minimizing environment bloat while ensuring all necessary tools for tasks like geolocation, corporate research, or network analysis are available [skills/claude-sleuth/scripts/setup.py:2-13]().
+The `setup.py` script serves as the modular dependency management engine for the Claude Sleuth toolkit. It allows for granular installation of Python libraries based on the specific requirements of an investigation phase, minimizing environment bloat while ensuring all necessary tools for tasks like geolocation, corporate research, or network analysis are available.
 
 ## Dependency Architecture
 
-The toolkit categorizes dependencies into 13 distinct modules. These modules are defined in a central `MODULES` dictionary within the script, which maps module identifiers to their human-readable descriptions and specific Python package lists [skills/claude-sleuth/scripts/setup.py:20-139](). This structure mirrors the `[project.optional-dependencies]` defined in the project's configuration file [pyproject.toml:31-120]().
+The toolkit categorizes dependencies into 13 distinct modules. These modules are defined in a central `MODULES` dictionary within the script, which maps module identifiers to their human-readable descriptions and specific Python package lists. This structure mirrors the `[project.optional-dependencies]` defined in the project's configuration file.
 
 ### Module Definitions
 
@@ -33,17 +24,15 @@ The toolkit categorizes dependencies into 13 distinct modules. These modules are
 | `reporting` | Document generation | `jinja2`, `weasyprint`, `docxtpl` |
 | `entity_resolution` | Record linkage | `recordlinkage` |
 
-**Sources:** [skills/claude-sleuth/scripts/setup.py:20-139](), [pyproject.toml:31-120]()
-
 ## Implementation Detail
 
-The installer utilizes `subprocess` to interface directly with the system's Python interpreter to ensure packages are installed in the correct environment [skills/claude-sleuth/scripts/setup.py:144-148]().
+The installer utilizes `subprocess` to interface directly with the system's Python interpreter to ensure packages are installed in the correct environment.
 
 ### Key Functions
 
-*   **`install(package: str)`**: Executes the command `pip install <package> --break-system-packages -q`. It captures the return code, execution time, and any error messages [skills/claude-sleuth/scripts/setup.py:142-152]().
-*   **`get_all_packages(module_names: list)`**: A helper function that iterates through requested modules, flattens the package lists, and removes duplicates using a `seen` set to ensure idempotent installation [skills/claude-sleuth/scripts/setup.py:155-163]().
-*   **`main()`**: Handles CLI argument parsing via `argparse`. It validates module names against the `MODULES` keys and coordinates the installation loop [skills/claude-sleuth/scripts/setup.py:166-228]().
+*   **`install(package: str)`**: Executes the command `pip install <package> --break-system-packages -q`. It captures the return code, execution time, and any error messages.
+*   **`get_all_packages(module_names: list)`**: A helper function that iterates through requested modules, flattens the package lists, and removes duplicates using a `seen` set to ensure idempotent installation.
+*   **`main()`**: Handles CLI argument parsing via `argparse`. It validates module names against the `MODULES` keys and coordinates the installation loop.
 
 ### Logical Flow: CLI to Execution
 
@@ -69,16 +58,15 @@ graph TD
     "RES" --> "LOOP"
     "LOOP" -- "Done" --> "EXIT[Print Summary & Exit]"
 ```
-**Sources:** [skills/claude-sleuth/scripts/setup.py:142-231]()
 
 ## Command Line Interface
 
 The script is registered as a CLI entry point `sleuth-setup` via `pyproject.toml` [pyproject.toml:128]().
 
 ### Flags and Usage
-*   **`--modules <names>`**: A comma-separated list (e.g., `core,geo,network`) to install specific subsets [skills/claude-sleuth/scripts/setup.py:168-173]().
-*   **`--list`**: Displays all available modules, their descriptions, and the number of packages contained in each [skills/claude-sleuth/scripts/setup.py:178-185]().
-*   **`--dry-run`**: Lists the packages that would be installed without executing the `pip` command [skills/claude-sleuth/scripts/setup.py:204-208]().
+*   **`--modules <names>`**: A comma-separated list (e.g., `core,geo,network`) to install specific subsets.
+*   **`--list`**: Displays all available modules, their descriptions, and the number of packages contained in each.
+*   **`--dry-run`**: Lists the packages that would be installed without executing the `pip` command.
 
 ### Natural Language to Code Entity Mapping
 
@@ -112,12 +100,9 @@ graph LR
     "M_ID" --> "P3[sherlock-project]"
     "M_GRAPH" --> "P4[networkx]"
 ```
-**Sources:** [skills/claude-sleuth/scripts/setup.py:20-139](), [pyproject.toml:128]()
 
 ## Integration with Task Runner
 
-While `setup.py` can be run manually, it is designed to be invoked programmatically by the `task_runner.py` (accessible via `sleuth-task`). When an investigator moves to a new phase or task, the task runner can trigger `setup.py` to ensure the environment is prepared for the specific analytical scripts required by that phase [pyproject.toml:128-129]().
-
-**Sources:** [skills/claude-sleuth/scripts/setup.py:1-13](), [pyproject.toml:127-130]()
+While `setup.py` can be run manually, it is designed to be invoked programmatically by the `task_runner.py` (accessible via `sleuth-task`). When an investigator moves to a new phase or task, the task runner can trigger `setup.py` to ensure the environment is prepared for the specific analytical scripts required by that phase.
 
 ---

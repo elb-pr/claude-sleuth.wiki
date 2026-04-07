@@ -1,29 +1,13 @@
 # Phase 3 — Collation & Entity Resolution (colent)
 
-The following files were used as context for generating this wiki page:
-
-- [skills/claude-sleuth/references/colent/resolution.md](skills/claude-sleuth/references/colent/resolution.md)
-- [skills/claude-sleuth/references/colent/t6.1.md](skills/claude-sleuth/references/colent/t6.1.md)
-- [skills/claude-sleuth/references/colent/t6.2.md](skills/claude-sleuth/references/colent/t6.2.md)
-- [skills/claude-sleuth/references/colent/t6.3.md](skills/claude-sleuth/references/colent/t6.3.md)
-- [skills/claude-sleuth/references/colent/t7.1.md](skills/claude-sleuth/references/colent/t7.1.md)
-- [skills/claude-sleuth/references/colent/t7.2.md](skills/claude-sleuth/references/colent/t7.2.md)
-- [skills/claude-sleuth/references/colent/t7.3.md](skills/claude-sleuth/references/colent/t7.3.md)
-- [skills/claude-sleuth/references/colent/t8.1.md](skills/claude-sleuth/references/colent/t8.1.md)
-- [skills/claude-sleuth/references/colent/t8.2.md](skills/claude-sleuth/references/colent/t8.2.md)
-
-
-
-
-
-Phase 3 transforms raw, vetted intelligence into a structured relational database. It serves as the "central nervous system" of the analytical effort, moving from unstructured collection to a machine-readable format governed by the POLE (Person, Object, Location, Event) ontology [skills/claude-sleuth/references/colent/resolution.md:1-4]().
+Phase 3 transforms raw, vetted intelligence into a structured relational database. It serves as the "central nervous system" of the analytical effort, moving from unstructured collection to a machine-readable format governed by the POLE (Person, Object, Location, Event) ontology.
 
 ## Overview of the Collation Pipeline
 
 The collation process is divided into three primary steps:
-1.  **Step 6: Structured Extraction & Schema Mapping**: Defining the ontology and parsing data [skills/claude-sleuth/references/colent/resolution.md:6-7]().
-2.  **Step 7: Centralized Database Management**: Executing the Entity Resolution (ER) pipeline using the Fellegi-Sunter framework [skills/claude-sleuth/references/colent/resolution.md:13-16]().
-3.  **Step 8: Consolidated Profiling**: Synthesizing resolved entities into Subject and Corporate profiles [skills/claude-sleuth/references/colent/resolution.md:24-27]().
+1.  **Step 6: Structured Extraction & Schema Mapping**: Defining the ontology and parsing data.
+2.  **Step 7: Centralized Database Management**: Executing the Entity Resolution (ER) pipeline using the Fellegi-Sunter framework.
+3.  **Step 8: Consolidated Profiling**: Synthesizing resolved entities into Subject and Corporate profiles.
 
 ### Collation Data Flow
 
@@ -62,13 +46,12 @@ graph TD
     H -- "Typed Edges" --> I
     C -- "Provenance" --> J
 ```
-Sources: [skills/claude-sleuth/references/colent/t6.2.md:1-14](), [skills/claude-sleuth/references/colent/t7.1.md:1-13](), [skills/claude-sleuth/references/colent/resolution.md:14-22]()
 
 ---
 
 ## Step 6: Structured Extraction and Schema Mapping
 
-Before extraction begins, the investigator must freeze the operational ontology to prevent schema drift [skills/claude-sleuth/references/colent/t6.1.md:7-8]().
+Before extraction begins, the investigator must freeze the operational ontology to prevent schema drift.
 
 ### The POLE Model
 The standard framework categorizes all intelligence into four canonical entities:
@@ -79,11 +62,9 @@ The standard framework categorizes all intelligence into four canonical entities
 
 ### Extraction Procedures
 Extraction is handled by `entity_extractor.py` [skills/claude-sleuth/references/colent/t6.2.md:3]().
-1.  **Classification**: Data is classified as Structured (CSV), Semi-structured (Web/PDF), or Unstructured (Narrative) [skills/claude-sleuth/references/colent/t6.2.md:7-10]().
+1.  **Classification**: Data is classified as Structured (CSV), Semi-structured (Web/PDF), or Unstructured (Narrative).
 2.  **Named Entity Recognition (NER)**: Extracts names, organizations, locations, and IDs [skills/claude-sleuth/references/colent/t6.2.md:12]().
 3.  **Coreference Resolution**: Links multiple references (e.g., "John Smith" and "he") before record creation to prevent duplication [skills/claude-sleuth/references/colent/t6.2.md:14]().
-
-Sources: [skills/claude-sleuth/references/colent/t6.1.md:1-12](), [skills/claude-sleuth/references/colent/t6.2.md:1-14]()
 
 ---
 
@@ -100,9 +81,9 @@ The pipeline executes in four sequential stages:
 
 ### Universal Metadata Tagging
 Every record in the `CSDb` must maintain strict provenance [skills/claude-sleuth/references/colent/resolution.md:18]().
-*   **Source Attribution**: Field-level attribution to the Source Register [skills/claude-sleuth/references/colent/t7.3.md:9-10]().
-*   **Temporal Metadata**: `dateObserved` (real-world time) and `dateCollected` (investigation time) [skills/claude-sleuth/references/colent/t7.3.md:15-16]().
-*   **Confidence Scoring**: High (Deterministic), Medium (Probabilistic), or Low (Ambiguous) [skills/claude-sleuth/references/colent/t7.3.md:25-26]().
+*   **Source Attribution**: Field-level attribution to the Source Register.
+*   **Temporal Metadata**: `dateObserved` (real-world time) and `dateCollected` (investigation time).
+*   **Confidence Scoring**: High (Deterministic), Medium (Probabilistic), or Low (Ambiguous).
 
 **Entity Resolution Logic**
 ```mermaid
@@ -127,23 +108,20 @@ graph TD
     R3 -- "Uncertain" --> R4
     R4 -- "Analyst Confirm" --> T2
 ```
-Sources: [skills/claude-sleuth/references/colent/t7.1.md:1-13](), [skills/claude-sleuth/references/colent/t7.2.md:1-15](), [skills/claude-sleuth/references/colent/t6.3.md:1-5]()
 
 ---
 
 ## Step 8: Consolidated Profiling & Specialized Research
 
-After resolution, entities are synthesized into high-level profiles to support decision-making [skills/claude-sleuth/references/colent/resolution.md:24-25]().
+After resolution, entities are synthesized into high-level profiles to support decision-making.
 
 ### Subject and Corporate Profiles
-*   **Subject Profiles**: Focus on identity, employment history, digital footprints (social media IDs, not just names), and financial summaries [skills/claude-sleuth/references/colent/t8.1.md:7-11]().
-*   **Corporate Profiles**: Map ownership chains to the Ultimate Beneficial Owner (UBO) and explicitly check for **Circular Ownership** (e.g., A owns B owns C owns A), which flags potential money laundering [skills/claude-sleuth/references/colent/t8.1.md:15-18]().
+*   **Subject Profiles**: Focus on identity, employment history, digital footprints (social media IDs, not just names), and financial summaries.
+*   **Corporate Profiles**: Map ownership chains to the Ultimate Beneficial Owner (UBO) and explicitly check for **Circular Ownership** (e.g., A owns B owns C owns A), which flags potential money laundering.
 
 ### Specialized Research
-*   **Genealogical Research**: Uses the **Genealogical Proof Standard (GPS)** to map kinship-based control structures [skills/claude-sleuth/references/colent/t8.2.md:7-11]().
-*   **Cultural Context**: Maps formal and informal power structures (clans, patronage networks) when crossing cultural boundaries [skills/claude-sleuth/references/colent/t8.2.md:21-23]().
-
-Sources: [skills/claude-sleuth/references/colent/t8.1.md:1-20](), [skills/claude-sleuth/references/colent/t8.2.md:1-23]()
+*   **Genealogical Research**: Uses the **Genealogical Proof Standard (GPS)** to map kinship-based control structures.
+*   **Cultural Context**: Maps formal and informal power structures (clans, patronage networks) when crossing cultural boundaries.
 
 ---
 
@@ -153,7 +131,5 @@ To maintain analytical rigor, the following audits are mandatory:
 *   **Duplicate Audit**: Systematic check for unresolved fragments [skills/claude-sleuth/references/colent/resolution.md:36]().
 *   **Source Audit**: Ensuring no record is "divorced" from its original source attribution [skills/claude-sleuth/references/colent/resolution.md:37]().
 *   **Data Lineage Preservation**: Merged entities must be traceable back to original source documents for legal defensibility [skills/claude-sleuth/references/colent/resolution.md:39]().
-
-Sources: [skills/claude-sleuth/references/colent/resolution.md:34-40]()
 
 ---

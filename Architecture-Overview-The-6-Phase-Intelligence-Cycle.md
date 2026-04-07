@@ -1,22 +1,10 @@
 # Architecture Overview: The 6-Phase Intelligence Cycle
 
-The following files were used as context for generating this wiki page:
-
-- [README.md](README.md)
-- [skills/claude-sleuth/SKILL.md](skills/claude-sleuth/SKILL.md)
-- [skills/claude-sleuth/references/guidance.md](skills/claude-sleuth/references/guidance.md)
-- [skills/claude-sleuth/references/reference-index.json](skills/claude-sleuth/references/reference-index.json)
-- [skills/claude-sleuth/scripts/config.py](skills/claude-sleuth/scripts/config.py)
-
-
-
-
-
-The Claude Sleuth architecture is built upon a formal 6-phase, 15-step, 56-task pipeline designed to transform raw investigative leads into evidence-grade analytical products [skills/claude-sleuth/SKILL.md:6-7](). This cycle enforces professional rigor through a "Tool Dependency Map," where the output of one phase serves as the mandatory foundation for the next [skills/claude-sleuth/references/guidance.md:3-4]().
+The Claude Sleuth architecture is built upon a formal 6-phase, 15-step, 56-task pipeline designed to transform raw investigative leads into evidence-grade analytical products. This cycle enforces professional rigor through a "Tool Dependency Map," where the output of one phase serves as the mandatory foundation for the next.
 
 ## The 6-Phase Pipeline
 
-The investigation moves through a sequential flow, governed by the `task_runner.py` state machine. Each phase is mapped to a specific directory within `skills/claude-sleuth/references/` containing phase-specific guidance [skills/claude-sleuth/references/reference-index.json:4-53]().
+The investigation moves through a sequential flow, governed by the `task_runner.py` state machine. Each phase is mapped to a specific directory within `skills/claude-sleuth/references/` containing phase-specific guidance.
 
 | Phase | Title | Cycle Stage | Key Frameworks |
 | :--- | :--- | :--- | :--- |
@@ -26,8 +14,6 @@ The investigation moves through a sequential flow, governed by the `task_runner.
 | **4** | **chronrel** | Processing | UTC Normalization, DiGraph, Centrality |
 | **5** | **hypcog** | Analysis | ACH, Inconsistency Principle, ICD 203 |
 | **6** | **findis** | Dissemination | BLUF, NIM, Executive Briefing |
-
-**Sources:** [README.md:76-90](), [skills/claude-sleuth/scripts/config.py:13-44](), [skills/claude-sleuth/references/reference-index.json:4-53]()
 
 ---
 
@@ -67,18 +53,17 @@ graph TD
     TR_CONFIG --> P3_4
     TR_CONFIG --> P5_6
 ```
-**Sources:** [skills/claude-sleuth/scripts/config.py:61-110](), [README.md:54-60](), [skills/claude-sleuth/SKILL.md:31-37]()
 
 ---
 
 ## The Task Runner as the Hard Gate
 
-The `task_runner.py` acts as the enforcement mechanism for the pipeline. An investigator cannot advance to a new phase or task without calling the `done` command, which verifies the completion of the current task's requirements [README.md:52-53]().
+The `task_runner.py` acts as the enforcement mechanism for the pipeline. An investigator cannot advance to a new phase or task without calling the `done` command, which verifies the completion of the current task's requirements.
 
 ### State Transition Logic
-1.  **`next`**: Reads the current task brief from the task files (e.g., `t1.1.md`) and identifies required resources defined in `STEP_SCRIPTS` and `STEP_TEMPLATES` [skills/claude-sleuth/scripts/config.py:73-110]().
+1.  **`next`**: Reads the current task brief from the task files (e.g., `t1.1.md`) and identifies required resources defined in `STEP_SCRIPTS` and `STEP_TEMPLATES`.
 2.  **`execute`**: The analyst runs the prescribed scripts and populates templates via `template_builder.py`.
-3.  **`done`**: Validates the checklist and persists the state to `.sleuth-progress.json` and the `CSDb` via `save_progress` [skills/claude-sleuth/SKILL.md:36-37]().
+3.  **`done`**: Validates the checklist and persists the state to `.sleuth-progress.json` and the `CSDb` via `save_progress`.
 
 ```mermaid
 sequenceDiagram
@@ -97,7 +82,6 @@ sequenceDiagram
     TR->>FS: Update .sleuth-progress.json
     TR->>A: Advance to next Task ID
 ```
-**Sources:** [README.md:54-60](), [skills/claude-sleuth/SKILL.md:31-37](), [skills/claude-sleuth/scripts/config.py:117-185]()
 
 ---
 
@@ -105,7 +89,7 @@ sequenceDiagram
 
 ### Phase 1: Operational Direction (oppstrat)
 Focuses on scoping and legal justification. It utilizes the **STEEPLES** framework (Social, Technical, Economic, Environmental, Political, Legal, Ethical, Safety) and **PLAN** (Proportionality, Legality, Accountability, Necessity) to justify investigative vectors [README.md:95]().
-*   **Key Files:** `research/case-decision-log.md`, `research/investigation-strategy.md` [skills/claude-sleuth/scripts/config.py:74-75]().
+*   **Key Files:** `research/case-decision-log.md`, `research/investigation-strategy.md`.
 
 ### Phase 2: Intelligence Collection (intelepi)
 Implements an epistemic filter. Every claim is graded via the **Admiralty 6x6 Matrix** (A-F for reliability, 1-6 for credibility) using `source_grader.py` [README.md:66, 97](). Digital evidence is hashed (SHA-256) and archived [skills/claude-sleuth/scripts/config.py:99]().
@@ -120,8 +104,6 @@ Dated events are UTC-normalized into a chronological matrix via `chronological_m
 The cognitive checkpoint. Analysts must construct an **Analysis of Competing Hypotheses (ACH)** matrix [skills/claude-sleuth/references/guidance.md:35](). Conclusions are derived via the **Inconsistency Principle**, where the surviving hypothesis is the one with the least evidence *against* it [README.md:67]().
 
 ### Phase 6: Final Reporting (findis)
-Produces **ICD 203-compliant** briefings using `report_generator.py` [skills/claude-sleuth/scripts/config.py:107-109](). Reports must use the 7-tier probabilistic scale and separate Facts, Assumptions, and Judgements with a **BLUF** (Bottom Line Up Front) [README.md:68, 70]().
-
-**Sources:** [README.md:92-105](), [skills/claude-sleuth/references/guidance.md:5-42](), [skills/claude-sleuth/SKILL.md:12-27]()
+Produces **ICD 203-compliant** briefings using `report_generator.py`. Reports must use the 7-tier probabilistic scale and separate Facts, Assumptions, and Judgements with a **BLUF** (Bottom Line Up Front) [README.md:68, 70]().
 
 ---

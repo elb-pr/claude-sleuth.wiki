@@ -1,25 +1,6 @@
 # Phase 6 — Final Reporting & Dissemination (findis)
 
-The following files were used as context for generating this wiki page:
-
-- [skills/claude-sleuth/references/findis/report-disseminate.md](skills/claude-sleuth/references/findis/report-disseminate.md)
-- [skills/claude-sleuth/references/findis/t13.1.md](skills/claude-sleuth/references/findis/t13.1.md)
-- [skills/claude-sleuth/references/findis/t13.2.md](skills/claude-sleuth/references/findis/t13.2.md)
-- [skills/claude-sleuth/references/findis/t13.3.md](skills/claude-sleuth/references/findis/t13.3.md)
-- [skills/claude-sleuth/references/findis/t13.4.md](skills/claude-sleuth/references/findis/t13.4.md)
-- [skills/claude-sleuth/references/findis/t14.1.md](skills/claude-sleuth/references/findis/t14.1.md)
-- [skills/claude-sleuth/references/findis/t14.2.md](skills/claude-sleuth/references/findis/t14.2.md)
-- [skills/claude-sleuth/references/findis/t14.3.md](skills/claude-sleuth/references/findis/t14.3.md)
-- [skills/claude-sleuth/references/findis/t15.1.md](skills/claude-sleuth/references/findis/t15.1.md)
-- [skills/claude-sleuth/references/findis/t15.2.md](skills/claude-sleuth/references/findis/t15.2.md)
-- [skills/claude-sleuth/references/findis/t15.3.md](skills/claude-sleuth/references/findis/t15.3.md)
-- [skills/claude-sleuth/references/findis/t15.4.md](skills/claude-sleuth/references/findis/t15.4.md)
-
-
-
-
-
-The Final Reporting & Dissemination (findis) phase is the sixth and final stage of the intelligence cycle. Its purpose is to synthesize structured data, relational patterns, and hypothesis results from previous phases into high-clarity products for decision-makers, legal audiences, and tactical practitioners [skills/claude-sleuth/references/findis/report-disseminate.md:1-4](). This phase enforces strict compliance with the **ICD 203** (Intelligence Community Directive) for analytical standards and the **NIM** (National Intelligence Model) for operational output [skills/claude-sleuth/references/findis/report-disseminate.md:7-22]().
+The Final Reporting & Dissemination (findis) phase is the sixth and final stage of the intelligence cycle. Its purpose is to synthesize structured data, relational patterns, and hypothesis results from previous phases into high-clarity products for decision-makers, legal audiences, and tactical practitioners. This phase enforces strict compliance with the **ICD 203** (Intelligence Community Directive) for analytical standards and the **NIM** (National Intelligence Model) for operational output.
 
 ## Analytical Briefing & ICD 203 Compliance
 
@@ -34,10 +15,8 @@ The BLUF is derived directly from the Analysis of Competing Hypotheses (ACH) con
 | **Supporting Points** | 1–3 sentences summarizing strongest evidence. | Most diagnostic evidence items from ACH. |
 | **Critical Caveat** | Fragile assumptions or critical intelligence gaps. | Sensitivity Analysis (t12.3) and Deception Assessment (t12.4). |
 
-Sources: [skills/claude-sleuth/references/findis/t13.1.md:7-20]()
-
 ### Standardized Probability Language
-All probabilistic claims must map to the seven-tier ICD 203 scale. It is strictly forbidden to mix confidence (evidence quality) and likelihood (event probability) in the same sentence [skills/claude-sleuth/references/findis/t13.3.md:7-21]().
+All probabilistic claims must map to the seven-tier ICD 203 scale. It is strictly forbidden to mix confidence (evidence quality) and likelihood (event probability) in the same sentence.
 
 **ICD 203 Probability Scale:**
 *   **Almost certain:** 95–99%
@@ -48,15 +27,11 @@ All probabilistic claims must map to the seven-tier ICD 203 scale. It is strictl
 *   **Very unlikely:** 5–20%
 *   **Remote:** 1–5%
 
-Sources: [skills/claude-sleuth/references/findis/t13.3.md:9-17](), [skills/claude-sleuth/references/findis/t13.1.md:13-15]()
-
 ### Structural Separation Principle
-To ensure objective review, the briefing body must maintain visual and logical separation between three categories [skills/claude-sleuth/references/findis/t13.2.md:7-8]():
-1.  **Facts:** Verified data points (Admiralty Grade 1 or 2) with no interpretation [skills/claude-sleuth/references/findis/t13.2.md:9-12]().
-2.  **Assumptions:** Rationale and impact statements for every assumption used in the ACH [skills/claude-sleuth/references/findis/t13.2.md:14-17]().
-3.  **Judgments:** Analytical conclusions derived from ACH, including an **Analysis of Alternatives** explaining why competing hypotheses were rejected [skills/claude-sleuth/references/findis/t13.2.md:19-22]().
-
-Sources: [skills/claude-sleuth/references/findis/t13.2.md:7-23]()
+To ensure objective review, the briefing body must maintain visual and logical separation between three categories:
+1.  **Facts:** Verified data points (Admiralty Grade 1 or 2) with no interpretation.
+2.  **Assumptions:** Rationale and impact statements for every assumption used in the ACH.
+3.  **Judgments:** Analytical conclusions derived from ACH, including an **Analysis of Alternatives** explaining why competing hypotheses were rejected.
 
 ## Data Flow: From Analysis to Dissemination
 
@@ -90,33 +65,30 @@ graph TD
     D_D1 -- "Persistence" --> T_BRIEF
     D_D1 -- "Persistence" --> T_NIM
 ```
-Sources: [skills/claude-sleuth/references/findis/t13.1.md:17-20](), [skills/claude-sleuth/references/findis/t14.3.md:3-11](), [skills/claude-sleuth/references/findis/t15.3.md:28-31]()
 
 ## Administrative Finalization & Archiving
 
 ### Case Summary & Dissemination Log
-The `research/case-decision-log.md` is updated to reflect the final status (Completed, Closed, or Referred) and includes a full Document Register [skills/claude-sleuth/references/findis/t14.1.md:3-22](). Every act of sharing intelligence must be recorded in the Dissemination Log (using `database/task-log.md`) at the moment of sharing [skills/claude-sleuth/references/findis/t14.2.md:3-7]().
+The `research/case-decision-log.md` is updated to reflect the final status (Completed, Closed, or Referred) and includes a full Document Register. Every act of sharing intelligence must be recorded in the Dissemination Log (using `database/task-log.md`) at the moment of sharing.
 
 ### Evidence Vault Archiving
-Before a case is closed, the `evidence_preservation.py` script is used to run a final SHA-256 hash verification on every digital asset [skills/claude-sleuth/references/findis/t14.3.md:3-8](). Any hash mismatch triggers an immediate quarantine [skills/claude-sleuth/references/findis/t14.3.md:10](). The vault must enforce WORM (Write Once, Read Many) properties and maintain a Chain of Custody Certification [skills/claude-sleuth/references/findis/t14.3.md:14-29]().
-
-Sources: [skills/claude-sleuth/references/findis/t14.1.md:3-25](), [skills/claude-sleuth/references/findis/t14.2.md:7-14](), [skills/claude-sleuth/references/findis/t14.3.md:3-29]()
+Before a case is closed, the `evidence_preservation.py` script is used to run a final SHA-256 hash verification on every digital asset. Any hash mismatch triggers an immediate quarantine [skills/claude-sleuth/references/findis/t14.3.md:10](). The vault must enforce WORM (Write Once, Read Many) properties and maintain a Chain of Custody Certification.
 
 ## Specialized Dissemination Products
 
 ### Findings Memo
-Unlike the Analytical Briefing, the Findings Memo (`working/findings-memo.md`) prioritizes actionable precision for field investigators [skills/claude-sleuth/references/findis/t15.1.md:3-7](). It must explicitly include **Negative Results**—lines of inquiry that produced no substantive result—to prevent investigators from duplicating effort [skills/claude-sleuth/references/findis/t15.1.md:22-23]().
+Unlike the Analytical Briefing, the Findings Memo (`working/findings-memo.md`) prioritizes actionable precision for field investigators. It must explicitly include **Negative Results**—lines of inquiry that produced no substantive result—to prevent investigators from duplicating effort.
 
 ### Social Media Attribution
-The Account Attribution Report (`working/report.md`) is used when the investigation identifies a digital identity [skills/claude-sleuth/references/findis/t15.2.md:3-7](). It requires a testable hypothesis (e.g., "Account X belongs to Individual Y") and must address counter-attribution (e.g., sockpuppets or shared accounts) [skills/claude-sleuth/references/findis/t15.2.md:7-28]().
+The Account Attribution Report (`working/report.md`) is used when the investigation identifies a digital identity. It requires a testable hypothesis (e.g., "Account X belongs to Individual Y") and must address counter-attribution (e.g., sockpuppets or shared accounts).
 
 ### National Intelligence Model (NIM) Output
-The `working/nim.md` template is used to produce Strategic or Tactical Assessments [skills/claude-sleuth/references/findis/t15.3.md:3-7]().
-*   **Strategic Assessments:** Focus on 6–12 month planning horizons and trend analysis from the Chronological Matrix [skills/claude-sleuth/references/findis/t15.3.md:8-16]().
-*   **Tactical Assessments:** Drive immediate operational deployment via Tasking and Coordination Groups (TCGs) [skills/claude-sleuth/references/findis/t15.3.md:9-25]().
+The `working/nim.md` template is used to produce Strategic or Tactical Assessments.
+*   **Strategic Assessments:** Focus on 6–12 month planning horizons and trend analysis from the Chronological Matrix.
+*   **Tactical Assessments:** Drive immediate operational deployment via Tasking and Coordination Groups (TCGs).
 
 ### Legal Disclosure (UK MG5 Standard)
-For investigations leading to prosecution, material is prepared according to the MG5 standard [skills/claude-sleuth/references/findis/t15.4.md:1-4](). This involves the strict separation of sensitive material (e.g., covert methods) into **MG6 schedules** to prevent accidental disclosure [skills/claude-sleuth/references/findis/t15.4.md:26-32]().
+For investigations leading to prosecution, material is prepared according to the MG5 standard. This involves the strict separation of sensitive material (e.g., covert methods) into **MG6 schedules** to prevent accidental disclosure.
 
 **Reporting Architecture & Legal Gateways**
 ```mermaid
@@ -141,7 +113,6 @@ graph LR
 
     style T_MG5 stroke-dasharray: 5 5
 ```
-Sources: [skills/claude-sleuth/references/findis/t15.1.md:7-23](), [skills/claude-sleuth/references/findis/t15.3.md:7-25](), [skills/claude-sleuth/references/findis/t15.4.md:9-32]()
 
 ## Phase 6 Quality Checkpoints
 
@@ -152,7 +123,5 @@ Sources: [skills/claude-sleuth/references/findis/t15.1.md:7-23](), [skills/claud
 | **Narrative Bias Audit** | Explicitly reference Analysis of Alternatives from Phase 5 [skills/claude-sleuth/references/findis/report-disseminate.md:28](). |
 | **Compartmentalization** | Covert methods MUST be moved to protected MG6 schedules [skills/claude-sleuth/references/findis/report-disseminate.md:29](). |
 | **Factual Language** | MG5 reports MUST be stripped of all analytical language and investigative theory [skills/claude-sleuth/references/findis/t15.4.md:24](). |
-
-Sources: [skills/claude-sleuth/references/findis/report-disseminate.md:24-30](), [skills/claude-sleuth/references/findis/t15.4.md:24]()
 
 ---

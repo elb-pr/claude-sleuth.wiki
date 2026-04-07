@@ -1,14 +1,5 @@
 # Templates: Investigation Workspace Documents
 
-The following files were used as context for generating this wiki page:
-
-- [skills/claude-sleuth/references/guidance.md](skills/claude-sleuth/references/guidance.md)
-- [skills/claude-sleuth/references/reference-index.json](skills/claude-sleuth/references/reference-index.json)
-
-
-
-
-
 The `claude-sleuth` toolkit utilizes a structured library of 22 Markdown templates to ensure consistency, legal compliance, and analytical rigor throughout an investigation. These templates are not merely blank forms; they embed specific intelligence frameworks—such as **STEEPLES**, **Admiralty 6x6**, and **ACH**—directly into the workspace to guide the analyst's reasoning and data collection.
 
 These documents are dynamically assembled by the system to create a persistent, auditable "Investigation Notebook" that tracks the evolution of a case from initial direction to final dissemination.
@@ -47,9 +38,8 @@ graph TD
     TB --> TR
 ```
 
-**Sources:**
-* [skills/claude-sleuth/references/reference-index.json:1-54]()
-* [skills/claude-sleuth/references/guidance.md:3-4]()
+*
+*
 
 ---
 
@@ -78,9 +68,8 @@ These templates manage the persistence of the investigation's state and the fina
 
 For details, see [Database & Working Output Templates](#5.3).
 
-**Sources:**
-* [skills/claude-sleuth/references/reference-index.json:4-52]()
-* [skills/claude-sleuth/references/guidance.md:5-43]()
+*
+*
 
 ---
 
@@ -97,9 +86,8 @@ The templates are mapped to the 6-phase workflow defined in `guidance.md`. The `
 | **Phase 5** | Hypothesis Reasoning | `ach.md` |
 | **Phase 6** | Final Reporting | `briefing.md`, `case-summary.md`, `report.md` |
 
-**Sources:**
-* [skills/claude-sleuth/references/reference-index.json:4-52]()
-* [skills/claude-sleuth/references/guidance.md:3-4]()
+*
+*
 
 ---
 
@@ -131,8 +119,7 @@ graph LR
     DB -- "Context Injection" --> NB
 ```
 
-**Sources:**
-* [skills/claude-sleuth/references/reference-index.json:50-51]()
-* [skills/claude-sleuth/references/guidance.md:1-4]()
+*
+*
 
 ---

@@ -1,22 +1,10 @@
 # Getting Started: Installation & Environment Setup
 
-The following files were used as context for generating this wiki page:
-
-- [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)
-- [.github/workflows/ci.yml](.github/workflows/ci.yml)
-- [pyproject.toml](pyproject.toml)
-- [requirements.txt](requirements.txt)
-- [skills/claude-sleuth/scripts/setup.py](skills/claude-sleuth/scripts/setup.py)
-
-
-
-
-
 This page provides a technical guide for setting up the Claude Sleuth development environment. It covers the installation of core and modular dependency groups, the structure of the Python project, and the use of the specialized CLI entry points for managing investigations.
 
 ## Prerequisites & Environment Creation
 
-Claude Sleuth requires **Python 3.10 or higher** [pyproject.toml:10-10](). The project is designed to be installed in an editable state to allow for rapid development of investigative scripts and templates.
+Claude Sleuth requires **Python 3.10 or higher**. The project is designed to be installed in an editable state to allow for rapid development of investigative scripts and templates.
 
 ### Local Setup Steps
 1. **Clone the repository**:
@@ -25,18 +13,16 @@ Claude Sleuth requires **Python 3.10 or higher** [pyproject.toml:10-10](). The p
    cd claude-sleuth
    ```
 2. **Initialize a Virtual Environment**:
-   It is recommended to use a virtual environment to isolate the 50+ investigative packages [skills/claude-sleuth/scripts/setup.py:183-183]().
+   It is recommended to use a virtual environment to isolate the 50+ investigative packages.
    ```bash
    python -m venv .venv
    source .venv/bin/activate  # Windows: .venv\Scripts\activate
    ```
 3. **Install Core Dependencies**:
-   The core installation provides essential HTTP, data handling, and utility libraries [skills/claude-sleuth/scripts/setup.py:21-36]().
+   The core installation provides essential HTTP, data handling, and utility libraries.
    ```bash
    pip install -e .
    ```
-
-Sources: [.github/CONTRIBUTING.md:11-32](), [pyproject.toml:10-10](), [skills/claude-sleuth/scripts/setup.py:21-36]()
 
 ## Project Structure & Dependency Management
 
@@ -49,16 +35,16 @@ The project uses `pyproject.toml` as the primary configuration for builds and de
 | `sleuth-template` | `scripts.template_builder:main` | Workspace assembly from Markdown templates |
 
 ### Dependency Groups
-Dependencies are categorized into functional modules. This allows users to install only the tools necessary for a specific phase (e.g., `geo` for spatial analysis or `network` for infrastructure investigation) [pyproject.toml:31-125]().
+Dependencies are categorized into functional modules. This allows users to install only the tools necessary for a specific phase (e.g., `geo` for spatial analysis or `network` for infrastructure investigation).
 
 **Core Dependencies (Always Installed):**
-- `requests`, `httpx`, `aiohttp`: Network communication [pyproject.toml:18-20]().
-- `pandas`, `numpy`: Data processing [pyproject.toml:23-24]().
-- `rich`, `tqdm`: CLI visualization and progress tracking [pyproject.toml:25-26]().
-- `beautifulsoup4`, `lxml`: HTML/XML parsing [pyproject.toml:21-22]().
+- `requests`, `httpx`, `aiohttp`: Network communication.
+- `pandas`, `numpy`: Data processing.
+- `rich`, `tqdm`: CLI visualization and progress tracking.
+- `beautifulsoup4`, `lxml`: HTML/XML parsing.
 
 ### Modular Installation with `setup.py`
-The `setup.py` script (invoked via `sleuth-setup`) manages these groups. It provides a more granular interface than standard `pip` for managing the toolkit's 13 distinct modules [skills/claude-sleuth/scripts/setup.py:20-139]().
+The `setup.py` script (invoked via `sleuth-setup`) manages these groups. It provides a more granular interface than standard `pip` for managing the toolkit's 13 distinct modules.
 
 ```bash
 # List all available modules and their descriptions
@@ -96,8 +82,6 @@ graph TD
     style G stroke-width:2px
 ```
 
-Sources: [pyproject.toml:127-130](), [skills/claude-sleuth/scripts/setup.py:1-139](), [skills/claude-sleuth/scripts/setup.py:166-229]()
-
 ## Initializing the Investigation
 
 Once the environment is set up, the investigation is managed via the `sleuth-task` (Task Runner). The Task Runner acts as a hard gate between investigation phases, ensuring that dependencies are met and state is preserved.
@@ -133,13 +117,11 @@ graph LR
     Step2 --> Runner
 ```
 
-Sources: [pyproject.toml:127-130](), [skills/claude-sleuth/scripts/setup.py:142-153](), [.github/workflows/ci.yml:33-39]()
-
 ## Continuous Integration & Verification
 
 The repository includes a CI suite in `.github/workflows/ci.yml` that performs "Smoke Tests" on every push to `main` or pull request. These tests verify:
-1. **Script Executability**: Ensures `sleuth-task`, `sleuth-template`, and `sleuth-setup` can run `--help` or `--list` commands [ .github/workflows/ci.yml:33-39]().
-2. **Dependency Imports**: Verifies that core libraries like `pandas`, `httpx`, and `rich` are correctly mapped and importable in Python 3.10, 3.11, and 3.12 environments [ .github/workflows/ci.yml:40-52]().
+1. **Script Executability**: Ensures `sleuth-task`, `sleuth-template`, and `sleuth-setup` can run `--help` or `--list` commands.
+2. **Dependency Imports**: Verifies that core libraries like `pandas`, `httpx`, and `rich` are correctly mapped and importable in Python 3.10, 3.11, and 3.12 environments.
 
 To run these checks locally:
 ```bash
@@ -151,7 +133,5 @@ sleuth-setup --list
 # Verify imports
 python -c "import requests; import pandas; import rich; print('OK')"
 ```
-
-Sources: [.github/workflows/ci.yml:10-53](), [.github/CONTRIBUTING.md:41-56]()
 
 ---

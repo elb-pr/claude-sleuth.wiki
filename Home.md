@@ -1,11 +1,11 @@
 # Claude Sleuth — Wiki
 
-Welcome to the Claude Sleuth documentation wiki — comprehensive docs for the DI Claudian investigative intelligence toolkit.
+Welcome to the Claude Sleuth documentation wiki — comprehensive docs for Claude Sleuth investigative intelligence toolkit.
 
 ## Quick Navigation
 
 ### Getting Started
-- [[Overview|Overview-DI-Claudian-Claude-Sleuth]]
+- [[Overview]]
 - [[Installation & Setup|Getting-Started-Installation-Environment-Setup]]
 - [[Architecture — The 6-Phase Intelligence Cycle|Architecture-Overview-The-6-Phase-Intelligence-Cycle]]
 
@@ -48,6 +48,4 @@ Welcome to the Claude Sleuth documentation wiki — comprehensive docs for the D
 - [[Contributing, Security & Issues|Contributing-Security-Issue-Tracking]]
 - [[Glossary|Glossary]]
 
----
 
-*Generated from [DeepWiki](https://deepwiki.com/elb-pr/claude-sleuth). Source: [elb-pr/claude-sleuth](https://github.com/elb-pr/claude-sleuth).*

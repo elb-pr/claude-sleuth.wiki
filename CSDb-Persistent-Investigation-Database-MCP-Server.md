@@ -1,25 +1,14 @@
 # CSDb: Persistent Investigation Database (MCP Server)
 
-The following files were used as context for generating this wiki page:
-
-- [server/README.md](server/README.md)
-- [server/schema.sql](server/schema.sql)
-- [server/worker.js](server/worker.js)
-- [skills/claude-sleuth/assets/database-usage.md](skills/claude-sleuth/assets/database-usage.md)
-
-
-
-
-
 The **Claude Sleuth Database (CSDb)** is a specialized Model Context Protocol (MCP) server that provides a persistent, structured storage layer for all investigation data. Unlike local file-based storage, CSDb ensures that entities, relationships, timelines, and analytical notes survive across different Claude sessions and environments.
 
-Built as a Cloudflare Worker backed by a **D1 (SQLite)** database, CSDb acts as the single source of truth for the intelligence cycle, enforcing referential integrity and data schemas at the point of entry [skills/claude-sleuth/assets/database-usage.md:1-3]().
+Built as a Cloudflare Worker backed by a **D1 (SQLite)** database, CSDb acts as the single source of truth for the intelligence cycle, enforcing referential integrity and data schemas at the point of entry.
 
 ### Core Purpose
 The primary role of CSDb is to move investigation state out of the LLM's ephemeral context window and into a durable relational structure. This allows an analyst to:
-*   **Resume Investigations:** Load progress and notebooks exactly where they were left off [skills/claude-sleuth/assets/database-usage.md:81-86]().
-*   **Maintain Integrity:** Ensure every entity is linked to a source grade and every relationship is grounded in evidence [skills/claude-sleuth/assets/database-usage.md:70-75]().
-*   **Query Complex Links:** Use graph-like tools to find neighbors and connections within the data [server/worker.js:2-2]().
+*   **Resume Investigations:** Load progress and notebooks exactly where they were left off.
+*   **Maintain Integrity:** Ensure every entity is linked to a source grade and every relationship is grounded in evidence.
+*   **Query Complex Links:** Use graph-like tools to find neighbors and connections within the data.
 
 ---
 
@@ -52,7 +41,6 @@ graph LR
         T5 --- F5["save_notebook()"]
     end
 ```
-**Sources:** [server/schema.sql:14-139](), [server/worker.js:2-2](), [skills/claude-sleuth/assets/database-usage.md:11-60]()
 
 ---
 
@@ -68,8 +56,6 @@ CSDb exposes **26 MCP tools** categorized into functional domains that correspon
 | **Timeline** | Chronological matrix | `add_timeline_event`, `get_timeline` |
 | **Source Grading** | Admiralty 6x6 enforcement | `record_grade` |
 | **Persistence** | Session state management | `save_progress`, `save_notebook`, `load_progress` |
-
-**Sources:** [server/README.md:27-39](), [server/worker.js:2-2]()
 
 ---
 
@@ -94,7 +80,6 @@ sequenceDiagram
     W->>D: UPSERT INTO progress (...)
     D-->>W: Success
 ```
-**Sources:** [server/worker.js:2-4](), [server/schema.sql:14-30](), [skills/claude-sleuth/assets/database-usage.md:70-75]()
 
 ---
 
@@ -102,10 +87,10 @@ sequenceDiagram
 
 #### [6.1 CSDb Deployment: Cloudflare Workers & CLI Setup](#)
 Detailed instructions for deploying the CSDb server. This covers the "One-Click Deploy" button for Cloudflare Workers, manual configuration via `wrangler.jsonc`, and the use of `server/setup.sh` for local D1 database initialization.
-*   **Key Files:** `server/setup.sh`, `server/wrangler.jsonc`, `server/README.md` [server/README.md:5-21]()
+*   **Key Files:** `server/setup.sh`, `server/wrangler.jsonc`, `server/README.md`
 
 #### [6.2 CSDb Data Model & 26 MCP Tools](#)
 A technical reference for the underlying D1 SQL schema and the complete MCP toolset. This page explains the 12 POLE entity types, the Admiralty 6x6 grading constraints in the `source_grades` table, and the specific JSON schemas required for each tool call.
-*   **Key Files:** `server/schema.sql`, `server/worker.js`, `skills/claude-sleuth/assets/database-usage.md` [server/schema.sql:1-140](), [server/worker.js:2-2]()
+*   **Key Files:** `server/schema.sql`, `server/worker.js`, `skills/claude-sleuth/assets/database-usage.md`,
 
 ---

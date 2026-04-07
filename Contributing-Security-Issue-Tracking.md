@@ -1,16 +1,5 @@
 # Contributing, Security & Issue Tracking
 
-The following files were used as context for generating this wiki page:
-
-- [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)
-- [.github/ISSUE_TEMPLATE/bug_report.md](.github/ISSUE_TEMPLATE/bug_report.md)
-- [.github/ISSUE_TEMPLATE/feature_request.md](.github/ISSUE_TEMPLATE/feature_request.md)
-- [.github/SECURITY.md](.github/SECURITY.md)
-
-
-
-
-
 This page details the governance and collaboration protocols for the Claude Sleuth project. It covers the technical workflow for contributors, the coordinated disclosure process for security vulnerabilities, and the structured formats for reporting bugs or requesting new intelligence capabilities.
 
 ## Contribution Workflow
@@ -26,8 +15,6 @@ The repository enforces a strict branching model to separate stable code from wo
 | `feature/` | New intelligence skills, scripts, or CLI enhancements. | `main` |
 | `fix/` | Bug fixes for existing tools or task runner logic. | `main` |
 | `docs/` | Updates to wiki pages, templates, or inline documentation. | `main` |
-
-Sources: [.github/CONTRIBUTING.md:34-39]()
 
 ### Development Lifecycle
 The following diagram illustrates the transition from a local environment setup to a Pull Request.
@@ -54,7 +41,6 @@ graph TD
         I --> J["Merged to main"]
     end
 ```
-Sources: [.github/CONTRIBUTING.md:18-32](), [.github/CONTRIBUTING.md:43-49]()
 
 ### Pull Request Requirements
 To maintain the integrity of the investigative toolkit, all PRs must meet the following criteria:
@@ -75,15 +61,11 @@ The Claude Sleuth project takes security seriously, particularly regarding data 
 | **Initial Assessment** | Within 5 business days |
 | **Coordinated Disclosure** | Agreed timeline prior to public announcement |
 
-Sources: [.github/SECURITY.md:10-13](), [.github/SECURITY.md:22-26]()
-
 ### Reporting Requirements
 Reports should be sent to `elb.pr.contact@gmail.com` and must include:
 1.  Description of the vulnerability and potential impact.
 2.  Steps to reproduce (PoC code or screenshots).
 3.  Suggested severity rating (Critical, High, Medium, Low).
-
-Sources: [.github/SECURITY.md:13-20]()
 
 ### Security Scope
 The policy covers the core toolkit and its persistent database layer.
@@ -108,7 +90,6 @@ graph LR
     D --- G["External Risk"]
     E --- G
 ```
-Sources: [.github/SECURITY.md:30-40]()
 
 ## Issue Tracking
 
@@ -130,7 +111,5 @@ Feature requests are framed around investigative utility and the "Intelligence C
 *   **Problem Statement**: Identify the gap in the current 56-task pipeline [[.github/ISSUE_TEMPLATE/feature_request.md:9-11]]().
 *   **Proposed Solution**: Specific technical details (e.g., new CLI flags for `sleuth-task` or new modules for `setup.py`) [[.github/ISSUE_TEMPLATE/feature_request.md:13-15]]().
 *   **Use Case**: A concrete investigative scenario where the feature would be applied (e.g., "Corporate intelligence during Phase 3") [[.github/ISSUE_TEMPLATE/feature_request.md:21-23]]().
-
-Sources: [.github/ISSUE_TEMPLATE/bug_report.md:1-42](), [.github/ISSUE_TEMPLATE/feature_request.md:1-28]()
 
 ---

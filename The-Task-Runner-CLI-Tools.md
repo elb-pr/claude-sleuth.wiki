@@ -1,15 +1,5 @@
 # The Task Runner & CLI Tools
 
-The following files were used as context for generating this wiki page:
-
-- [.github/workflows/ci.yml](.github/workflows/ci.yml)
-- [README.md](README.md)
-- [skills/claude-sleuth/scripts/config.py](skills/claude-sleuth/scripts/config.py)
-
-
-
-
-
 The Claude Sleuth toolkit is orchestrated by three primary CLI entry points that manage the investigation lifecycle, environment dependencies, and workspace generation. These tools ensure that the 6-phase intelligence cycle is followed with technical rigor, enforcing "hard gates" between phases and providing the analyst with the necessary scripts and templates at each step.
 
 ### System Orchestration Overview
@@ -54,7 +44,6 @@ graph TD
     style TB stroke-width:2px
     style SU stroke-width:2px
 ```
-Sources: [README.md:50-60](), [skills/claude-sleuth/scripts/config.py:1-8]()
 
 ---
 
@@ -68,8 +57,6 @@ The `task_runner.py` script is the central nervous system of the toolkit. It enf
 
 For details on the state machine logic and phase-gate enforcement, see [task_runner.py: Investigation State Machine](#2.1).
 
-Sources: [README.md:52-60](), [skills/claude-sleuth/scripts/config.py:117-185]()
-
 ---
 
 ## [2.2] template_builder.py: Workspace Assembly
@@ -82,8 +69,6 @@ The `template_builder.py` tool is responsible for constructing the analyst's wor
 
 For details on template concatenation and the reference index, see [template_builder.py: Workspace Assembly](#2.2).
 
-Sources: [skills/claude-sleuth/scripts/config.py:73-89](), [README.md:118-118]()
-
 ---
 
 ## [2.3] setup.py: Dependency Module Installer
@@ -95,8 +80,6 @@ To keep the core installation lightweight, Claude Sleuth uses a modular dependen
 *   **Verification**: Includes a `--list` flag to audit installed modules and a `--dry-run` mode for environment testing.
 
 For details on the dependency mapping and installation flags, see [setup.py: Dependency Module Installer](#2.3).
-
-Sources: [.github/workflows/ci.yml:33-38](), [skills/claude-sleuth/scripts/config.py:190-192]()
 
 ---
 
@@ -134,6 +117,5 @@ graph LR
     TB_PY --> T_DIR
     SU_PY --> C_PY
 ```
-Sources: [README.md:111-130](), [skills/claude-sleuth/scripts/config.py:1-8]()
 
 ---

@@ -1,15 +1,5 @@
 # 2.2 template_builder.py: Workspace Assembly
 
-The following files were used as context for generating this wiki page:
-
-- [skills/claude-sleuth/references/reference-index.json](skills/claude-sleuth/references/reference-index.json)
-- [skills/claude-sleuth/references/tooling.md](skills/claude-sleuth/references/tooling.md)
-- [skills/claude-sleuth/scripts/config.py](skills/claude-sleuth/scripts/config.py)
-
-
-
-
-
 The `template_builder.py` script is the core utility responsible for generating the analytical workspace for an investigator. It assembles discrete Markdown templates into a unified document based on the current phase, step, or specific task requirements of the intelligence cycle. By integrating with `template-index.json` and `reference-index.json`, it ensures that every stage of the investigation is equipped with the correct structured frameworks (e.g., STEEPLES, Admiralty 6x6, ACH) and database registers.
 
 ## Overview and Purpose
@@ -18,10 +8,8 @@ In the Claude Sleuth ecosystem, an investigation is driven by structured documen
 
 ### Key Responsibilities
 *   **Dynamic Assembly**: Combines multiple Markdown files from `skills/claude-sleuth/templates/` into a single output stream or file.
-*   **Context Awareness**: Uses `skills/claude-sleuth/scripts/config.py` to resolve which templates belong to which phase or step [skills/claude-sleuth/scripts/config.py:73-89]().
+*   **Context Awareness**: Uses `skills/claude-sleuth/scripts/config.py` to resolve which templates belong to which phase or step.
 *   **Reference Integration**: Injects phase-specific guidance from `skills/claude-sleuth/references/` to provide the AI agent with immediate context on the required tradecraft.
-
-**Sources:** [skills/claude-sleuth/scripts/config.py:1-8](), [skills/claude-sleuth/references/reference-index.json:2-4]()
 
 ---
 
@@ -71,7 +59,6 @@ graph TD
 
     I & J & K & L --> M["Unified Workspace Document"]
 ```
-**Sources:** [skills/claude-sleuth/scripts/config.py:49-89](), [skills/claude-sleuth/references/reference-index.json:4-53]()
 
 ---
 
@@ -90,16 +77,14 @@ This file contains the `STEP_TEMPLATES` dictionary, which is the "source of trut
 | 9 | 4 (ChronRel) | `analysis/chronological-matrix.md` |
 | 12 | 5 (HypCog) | `analysis/ach.md` |
 
-**Sources:** [skills/claude-sleuth/scripts/config.py:61-89]()
-
 ### 2. Reference Index (`reference-index.json`)
 Maps the six phases of the intelligence cycle to their respective folders and primary reference guidance files. This allows the builder to prepend "how-to" instructions to the generated workspace.
 
-*   **Phase 1 (oppstrat)**: Maps to `direction-foundation.md` [skills/claude-sleuth/references/reference-index.json:6-11]().
-*   **Phase 4 (chronrel)**: Maps to `process.md` [skills/claude-sleuth/references/reference-index.json:30-35]().
+*   **Phase 1 (oppstrat)**: Maps to `direction-foundation.md`.
+*   **Phase 4 (chronrel)**: Maps to `process.md`.
 
 ### 3. Tooling Inventory (`tooling.md`)
-While not a template itself, `template_builder.py` can reference `tooling.md` to provide the investigator with a catalog of 150+ OSINT tools verified for programmatic use, such as **Sherlock**, **Maigret**, and **Holehe** [skills/claude-sleuth/references/tooling.md:15-31]().
+While not a template itself, `template_builder.py` can reference `tooling.md` to provide the investigator with a catalog of 150+ OSINT tools verified for programmatic use, such as **Sherlock**, **Maigret**, and **Holehe**.
 
 ---
 
@@ -141,8 +126,6 @@ sequenceDiagram
     TB-->>CLI: return final Markdown string
 ```
 
-**Sources:** [skills/claude-sleuth/scripts/config.py:81-89](), [skills/claude-sleuth/references/reference-index.json:22-28]()
-
 ---
 
 ## Integration with Task Runner
@@ -151,7 +134,5 @@ sequenceDiagram
 1.  Determines the next required step from `.sleuth-progress.json`.
 2.  Calls `template_builder.py` to generate the workspace for that step.
 3.  Writes the output to the `investigation-notebook.md`, providing the AI with its primary working environment [skills/claude-sleuth/scripts/config.py:174]().
-
-**Sources:** [skills/claude-sleuth/scripts/config.py:7-8](), [skills/claude-sleuth/scripts/config.py:174]()
 
 ---
